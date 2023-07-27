@@ -7,12 +7,12 @@
 
 <br>
 
-# 1. `Activity`의 첫 인상
+## 1. `Activity`의 첫 인상
 > 새로운 안드로이드 프로젝트 생성 시, 가장 먼저 `MainActivity`라는 클래스를 마주치게 된다. 이 클래스는 Jetpack Compose로 생성된 프로젝트인 경우 `ComponentActivity` 클래스를 상속받고, 그렇지 않은 프로젝트의 경우 `AppCompatActivity`를 상속받는다. 해당 클래스 안에는 기본적으로 onCreate라는 함수가 재정의되어있음을 알 수 있다.
 
 <br>
 
-# 2. `Activity`란 무엇인가?
+## 2. `Activity`란 무엇인가?
 * `Container for Screens` - 앱에서, 하나 혹은 그 이상의 스크린에 대한 Container
 
   > 해당 액티비티가 현재 스크린에서 활성화 되어있는지(띄워져있는지)/백그라운드에 있는지에 대한 정보를 담는다.
@@ -32,7 +32,7 @@
 
 <br>
 
-# 4. Activity의 가장 큰 특징 - **`Lifecycle`**
+## 4. Activity의 가장 큰 특징 - **`Lifecycle`**
 
 > Activity는 특정 시점에 필요에 따라 생겨나고, 이용되며, 어느 순간 더 이상 필요하지 않게 된다.
 
@@ -44,7 +44,7 @@
 
 ![activity_lifecycle](https://github.com/kmkim2689/Android-Wiki/assets/101035437/26be4ce1-2422-4d82-ab91-5e039c131795)
 
-## ① onCreate() : Created Lifecycle State
+### ① onCreate() : Created Lifecycle State
 
 * 호출 시기
   * Activity가 생성되었을 때 호출
@@ -57,7 +57,7 @@
 * 유저와의 관계
   * onCreate State에서 유저는 화면에서 액티비티에 관한 어느 것도 볼 수 없다.
 
-## ② onStart() : Created State를 거치고, Start State로 전이
+### ② onStart() : Created State를 거치고, Start State로 전이
 
 * 호출 시기
   * Created State에서 Start State로 완전히 넘어가고 호출
@@ -67,7 +67,7 @@
   * 하지만, Activity와 아직 상호작용 할 수는 없다.
   * 연극을 보러 갔는데, 공연 자체는 시작되었고 커튼이 열리고 배우들과 연극에 필요한 제반 사항들(무대, 무대 장치 등)은 볼 수 있는 상태이지만 아직 연기는 시작이 되지 않은 상태로 비유 가능
 
-## ③ onResume() : Start State 이후, Resume State로
+### ③ onResume() : Start State 이후, Resume State로
 
 * 호출 시점
   * Start State에서 Resume State로 넘어오는 경우
@@ -83,7 +83,7 @@
 * Activity Running
   * 다른 일이 생기기 전까지는 Activity의 동작 상태를 유지
 
-## ④ onPause()
+### ④ onPause()
 
 * 호출 시점
   * ~~다른 액티비티가 Foreground에 나타날 때~~
@@ -100,7 +100,7 @@
   * 다시 **Resume State**로 돌아온다. -> onResume() 호출
 
 
-## ⑤ onStop() 
+### ⑤ onStop() 
 
 > navigate to another screen, only new screen is visible. no more previous screen
 
@@ -118,7 +118,7 @@
   3. onResume() 호출 : 다시 유저와 상호작용 가능
 
 
-## ⑥ onDestroy()
+### ⑥ onDestroy()
 
 * 호출 시점
   * Activity가 Finish 된 시점 : **뒤로가기 버튼** 혹은 **finish() 메소드** 호출을 통해 의도적으로 종료 => 더 이상 필요하지 않게 되었으므로
@@ -130,12 +130,12 @@
 
 <br>
 
-# 주의 사항
+## 5. 주의 사항
   * onStop() 혹은 onDestroy()가 호출되지 않는 특정 경우들이 존재. Android Studio에서는 이것들의 호출을 보장해주지 않음.
   * 따라서 유저가 앱을 떠나기 전 정보를 저장해야 하는 경우 **onPause**에서 처리할 것이 권장됨
 
 <br>
 
-# References
+## References
 * https://youtu.be/SJw3Nu_h8kk
 * https://developer.android.com/reference/android/app/Activity
