@@ -1,5 +1,3 @@
-# Android Activities
-
 > **목차**<br>
 > 1. Activity의 첫 인상
 > 2. Activity란 무엇인가?
