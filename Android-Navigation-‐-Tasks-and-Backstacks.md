@@ -133,3 +133,10 @@
 * singleInstance
   * singleTask와 동일하나, singleInstance로 지정된 Activity가 추가된 Task에서는 다른 Activity를 추가할 수 없으며, 다른 Activity는 별도의 Task에 추가된다. 즉 task 하나에는 singleInstance activity가 최상단에 위치한 경우 그 순간부터 Activity 인스턴스 추가 시 다른 task에 추가되기 시작
   * 잘 사용되지는 않으며, 결제 앱으로 넘어가는 경우 같이 보안 이슈 등을 신경써야 할 때 주로 사용
+
+<br>
+
+## References
+* https://youtu.be/Z0AzoFOiH9c
+* https://developer.android.com/guide/components/activities/tasks-and-back-stack?hl=ko
+* https://yebon-kim.tistory.com/6
