@@ -59,6 +59,33 @@
   * Normal Context를 사용하지 않음. Activity Context를 첫 번째 인자로 넘겨주어야 함
   * 현재 있는 Activity에 대한 정보가 필요한데, 그 이유는 'Activity'의 위에 Dialog를 보여주어야 하기 때문
 
+## cf) Memory Leaks
+안드로이드 앱에서 Memory Leak는 앱이 더 이상 사용하지 않는 메모리를 제대로 해제하지 않아 발생하는 현상입니다. 이로 인해 앱이 메모리를 지속적으로 소비하고, 결국 앱이 느려지거나 충돌할 수 있습니다. Memory Leak를 방지하는 데 중요한 역할을 하는 요소 중 하나가 Context입니다.
+
+Context는 안드로이드 앱에서 사용 가능한 시스템 리소스에 대한 액세스를 제공하는 추상 클래스입니다. 액티비티(Activity)와 서비스(Service) 등의 구성요소들은 Context를 통해 안드로이드 시스템과 상호작용합니다. 그러나 Context는 메모리 누수를 발생시킬 수 있는 주요한 원인 중 하나이기도 합니다. 이를 이해하려면 Context의 생명주기를 알아야 합니다.
+
+안드로이드 앱에서는 다양한 유형의 Context가 존재합니다. 대표적으로 액티비티 컨텍스트(Activity Context), 어플리케이션 컨텍스트(Application Context), 브로드캐스트 리시버 컨텍스트(Broadcast Receiver Context) 등이 있습니다.
+
+Memory Leak가 발생하는 경우의 일반적인 패턴은 다음과 같습니다:
+
+Static Context: 정적(static) 변수에 Context를 할당한 경우. 이 경우 Context가 앱의 생명주기 동안 계속 유지되므로 GC(Garbage Collector)가 해당 Context를 해제할 수 없게 됩니다.
+
+비활성화된 액티비티 참조: 액티비티 내에서 비동작 상태의 객체나 쓰레기 객체를 참조하는 경우. 이로 인해 해당 액티비티가 종료되어도 GC가 해당 객체를 해제하지 않습니다.
+
+장기 실행 작업 내의 Context: 액티비티와 같은 Context를 사용하여 장기 실행 작업을 시작한 경우. 예를 들어, 백그라운드 쓰레드에서 Context를 사용하여 네트워크 호출을 수행하는 경우입니다. 이렇게 하면 작업이 완료되어도 해당 Context가 계속 유지되고 메모리 누수가 발생할 수 있습니다.
+
+Memory Leak를 방지하기 위해 다음과 같은 접근 방법을 사용할 수 있습니다:
+
+ApplicationContext 사용: 액티비티보다 더 긴 생명주기를 가지고 있는 어플리케이션 컨텍스트를 사용하면, 액티비티의 생명주기와 관계없이 메모리 누수를 줄일 수 있습니다.
+
+WeakReference 사용: 액티비티와 같은 생명주기를 가진 객체를 참조할 때는 WeakReference를 사용하여 약한 참조를 유지합니다. 이렇게 하면 GC가 해당 객체를 수거할 수 있습니다.
+
+메모리 관리에 주의: 정적(static) 변수에 Context를 할당하지 않도록 주의합니다. 필요한 경우, Application 클래스를 사용하여 공유하거나 액티비티가 필요한 곳에만 전달합니다.
+
+비동기 작업 관리: 비동기 작업을 수행할 때, Activity의 상태를 체크하여 작업이 불필요한 경우 중단하고 메모리 해제를 수행합니다.
+
+Memory Leak를 찾아내고 예방하는 것은 안드로이드 앱 개발에서 중요한 부분입니다. Android Studio와 같은 개발 도구를 사용하여 메모리 누수를 감지하는 것이 도움이 될 수 있으며, LeakCanary와 같은 라이브러리도 메모리 누수 문제를 진단하는 데 도움이 될 수 있습니다.
+
 ## References
 
 * https://medium.com/swlh/context-and-memory-leaks-in-android-82a39ed33002
