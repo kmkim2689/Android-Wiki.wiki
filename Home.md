@@ -1,1 +1,1 @@
-Welcome to the Android-Wiki wiki!
+Welcome to Android-Wiki
